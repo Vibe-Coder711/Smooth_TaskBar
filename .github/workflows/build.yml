@@ -7,6 +7,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: tar -xf smooth-mine.zip
+      - name: fix duplicate line
+        shell: pwsh
+        run: |
+          $f = "smooth-mine/crates/shell/src/overlay.rs"
+          (Get-Content $f -Raw).Replace('m.id, mini: false, w:', 'm.id, w:') | Set-Content $f -NoNewline
       - run: rustup update stable --no-self-update
       - run: rustup default stable
       - run: cargo build --release --locked -p smooth-shell
