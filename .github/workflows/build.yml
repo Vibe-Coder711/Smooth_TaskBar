@@ -9,11 +9,9 @@ jobs:
       - run: tar -xf smooth-mine.zip
       - run: rustup update stable --no-self-update
       - run: rustup default stable
-      - run: cargo build --release --locked -p smooth-shell -p smooth-wifi-bridge
+      - run: cargo build --release --locked -p smooth-shell
         working-directory: smooth-mine
       - uses: actions/upload-artifact@v4
         with:
           name: smooth
-          path: |
-            smooth-mine/target/release/smooth.exe
-            smooth-mine/target/release/smooth_wifi_bridge.dll
+          path: smooth-mine/target/release/smooth.exe
